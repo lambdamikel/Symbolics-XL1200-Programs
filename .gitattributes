@@ -1,0 +1,2 @@
+*.dist binary
+*.lisp text eol=lf
