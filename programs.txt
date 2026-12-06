@@ -5,3 +5,4 @@ petri       lambdamikel/PetriNets-CLIM-Demo  24e312e7bec870f9ec34dbebae933ea5409
 visco       lambdamikel/VISCO                f05a935bcaf29f407b2dc579f23cbffd18b96e7e  src/genera-upload.sh           VISCO for Genera 8.3
 midelora    lambdamikel/MiDeLoRa             f74e5c716d88e4d270d72ea8eede9fab70736f86  src/midelora/genera-upload.sh  MiDeLoRa for Genera 8.3
 dlmaps      lambdamikel/DLMAPS               483e3aa8488fa08e72a219d4dfbb8a1f6f98e2bf  src/genera-upload.sh           DLMAPS for Genera 8.3
+tangram     lambdamikel/Common-Lisp-Tangram-Solver 9a2ed6acccceeb98325231e1e0e9b3739f01089b  src/genera-upload.sh           Tangram solver for Genera 8.3

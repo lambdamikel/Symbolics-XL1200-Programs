@@ -1,6 +1,6 @@
 # Symbolics XL1200 Programs
 
-Five of my Common Lisp and CLIM programs from 1996 to 2005, ported in 2026 to
+Six of my Common Lisp and CLIM programs from 1996 to 2005, ported in 2026 to
 Genera 8.3 and its CLIM 2.0, the operating system of the Symbolics Lisp
 machines. They were tested on the [Symbolics XL1200 core for the MiSTer
 FPGA](https://github.com/MiSTer-devel/Symbolics-XL1200_MiSTer), and should work on
@@ -18,6 +18,7 @@ own repository.
 | [VISCO](https://github.com/lambdamikel/VISCO) | A visual spatial query language for city maps | 1997–1998 | [`dist/visco.dist`](dist/visco.dist) | Select R |
 | [MiDeLoRa](https://github.com/lambdamikel/MiDeLoRa) | A framework for building Description Logic reasoners | 2003–2005 | [`dist/midelora.dist`](dist/midelora.dist) | Lisp Listener |
 | [DLMAPS](https://github.com/lambdamikel/DLMAPS) | Ontology-based spatial queries to digital city maps | 2003–2005 | [`dist/dlmaps.dist`](dist/dlmaps.dist) | `(fcl-user::dlmaps-demo)` |
+| [Tangram solver](https://github.com/lambdamikel/Common-Lisp-Tangram-Solver) | A solver for Tangram and other geometric tiling puzzles, with a problem editor | 2003 | [`dist/tangram.dist`](dist/tangram.dist) | Select 7 |
 
 ![GenEd on Genera 8.3: the petri4 scene, with the topological relations from the Spatial menu in the info pane](pics/gened.png)
 
@@ -38,6 +39,10 @@ own repository.
 ![DLMAPS: an answer of query q7 in the Result Inspector](pics/dlmaps.png)
 
 *DLMAPS: a stream that flows from a residential area into a pond in a park.*
+
+![The Tangram solver on Genera 8.3: a solution of the first problem of megaproblem.tan](pics/tangram.png)
+
+*The Tangram solver: a solution of a seven-tile problem, found in about 15 minutes.*
 
 ## Installing a program
 
@@ -63,17 +68,18 @@ own repository.
    | VISCO | `Load File SYS:CONTRIBUTED;VISCO;VISCO-GENERA-SYSDCL.LISP`, then `(fcl-user::load-visco)`. Select R starts VISCO and its map viewer. |
    | MiDeLoRa | `Start GC :Ephemeral Yes :Dynamic No`, `Load File SYS:CONTRIBUTED;MIDELORA;MIDELORA-GENERA-SYSDCL.LISP`, then `(fcl-user::load-midelora :to "prover;abox-queries3")`. |
    | DLMAPS | `Start GC :Ephemeral Yes :Dynamic No`, `Load File SYS:CONTRIBUTED;DLMAPS;DLMAPS-GENERA-SYSDCL.LISP`, then `(fcl-user::load-dlmaps)` (about ten minutes), then `(fcl-user::dlmaps-demo)`. |
+   | Tangram solver | `Load File SYS:CONTRIBUTED;TANGRAM;TANGRAM-GENERA-SYSDCL.LISP`, then `(fcl-user::load-tangram)`. Select 7 starts Tangram (making its tile set takes about four minutes). Set Show Thinking and All Solutions to No before Solve!. |
 
    Each program's repository says what to do then: GenEd's scenes, VISCO's
-   queries, MiDeLoRa's examples, DLMAPS's map and queries.
+   queries, MiDeLoRa's examples, DLMAPS's map and queries, Tangram's problems.
 
 The loaders find the program in the directory they were loaded from, so a
 program can also be restored or copied somewhere else. They compile a file when
 its source is newer than its binary, or when it has no binary of the machine's
 type.
 
-Load one program per boot: GenEd, VISCO and DLMAPS each patch the same CLIM
-method in their own way.
+Load one program per boot: GenEd, VISCO, DLMAPS and Tangram each patch the same
+CLIM method in their own way.
 
 ### Open Genera
 
