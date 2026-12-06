@@ -44,6 +44,14 @@ own repository.
 
 *The Tangram solver: a solution of a seven-tile problem, found in about 15 minutes.*
 
+![The Tangram solver on Genera 8.3: a problem made on the XL1200, solved there](pics/tangram-2.png)
+
+*A problem made and saved on the XL1200, solved there in about 10 minutes.*
+
+![The Tangram solver on Genera 8.3: the bat problem with one of its solutions and its known solutions](pics/tangram-3.png)
+
+*The bat problem with one of its solutions; the Known Solutions pane lists the solutions stored with it.*
+
 ## Installing a program
 
 1. Copy the distribution file to the machine, as a binary file. Over FTP, for
