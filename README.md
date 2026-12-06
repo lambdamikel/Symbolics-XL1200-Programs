@@ -11,6 +11,10 @@ and the compiled files, in the format of Genera's `Restore Distribution`
 command. The sources, and what the port to Genera needed, are in each program's
 own repository.
 
+New to the machine? The [XL1200 MiSTer Tutorial](#xl1200-mister-tutorial) below
+explains how to start Genera, the Lisp Listener, the mouse and the keys, the
+documentation, the editor, files, and how to stop it.
+
 | Program | What it is | Written | Distribution | Start |
 |---|---|---|---|---|
 | [GenEd](https://github.com/lambdamikel/GenEd) | An editor for visual languages with generic semantics, defined by Description Logics | 1996 | [`dist/gened.dist`](dist/gened.dist) | Select V |
@@ -51,6 +55,178 @@ own repository.
 ![The Tangram solver on Genera 8.3: the bat problem with one of its solutions and its known solutions](pics/tangram-3.png)
 
 *The bat problem with one of its solutions; the Known Solutions pane lists the solutions stored with it.*
+
+## XL1200 MiSTer Tutorial
+
+This is for readers who know Common Lisp but have never sat at a Lisp machine.
+The core's [README](https://github.com/MiSTer-devel/Symbolics-XL1200_MiSTer)
+explains how to set up the MiSTer, the disk image and the network; this section
+is about working with the machine. Keys go by their Symbolics names, with the
+PC key in parentheses; the core's [keyboard
+page](https://github.com/MiSTer-devel/Symbolics-XL1200_MiSTer/blob/master/docs/keyboard.md)
+has the whole map.
+
+### Starting Genera
+
+1. Start XL1200 from the MiSTer's Computer menu. The machine's boot monitor,
+   the FEP (front-end processor), answers with `FEP Command:`.
+2. Type `Hello`. It runs `FEP7:>Hello.boot`, which prepares the machine and
+   sets its network address.
+3. Type `Boot`. It runs `FEP7:>Boot.boot`, which loads the Genera world from
+   the disk and starts it.
+4. When Genera is up, type `Login Lisp-Machine` in the Lisp Listener. Log in
+   before you compile files or connect by FTP.
+5. For big programs (MiDeLoRa, DLMAPS), start the garbage collector for
+   short-lived objects: `Start GC :Ephemeral Yes :Dynamic No`. Genera doesn't
+   collect the rest, and each large compilation leaves several megawords
+   behind: after two or three, boot again, or Genera stops with "Out of paging
+   space".
+
+The big window is the Lisp Listener. Under it, the mouse documentation line
+says what each mouse button would do where the pointer is: `L:` left, `M:`
+middle, `R:` right. Under that, the status line shows the date and time, the
+user, the current package, and what the selected program is doing: `User
+Input` while it waits for you, `Run` while it computes. Genera 8.3 doesn't take
+dates after 1999, so the clock runs 28 years back: 2026 shows as 1998.
+
+### The Lisp Listener
+
+At `Command:` you type Genera commands or Lisp:
+
+- Commands are words with arguments, e.g. `Show Directory XL1200:>lispm>*.*`,
+  `Show File`, `Edit File`, `Load File`, `Compile File`, `Copy File`,
+  `Delete File`. Help (F9) shows what can come next, and Complete (F8)
+  completes a command or a file name.
+- A line that starts with `(` is Lisp: `(+ 1 2)`. On the PC keyboard, `(` and
+  `)` are the `[` and `]` keys, as on the Symbolics keyboard, which has keys of
+  its own for them; `|` is Insert.
+- Output is mouse-sensitive: the documentation line shows what a click on it
+  does.
+- After an error, the debugger lists what you can do. Abort (F6) goes back to
+  `Command:`.
+
+### The mouse
+
+The mouse documentation line always says what the buttons would do where the
+pointer is; read it before you click.
+
+- Left (L) selects or does the obvious thing with what is under the pointer,
+  e.g. a command, a file name, a button.
+- Right (R) is the context menu: the commands that apply to what is under the
+  pointer (the line says `R: Menu`).
+- Shift and right (sh-R), or right twice, is the System menu: start programs,
+  select, create, move and reshape windows.
+- Middle (M) does a second, less common thing; the line says which.
+
+### Keys
+
+| Symbolics key | PC key | What it does |
+|---|---|---|
+| Select | F1 | Followed by a letter: go to a program (see below) |
+| Function | F3 | Followed by a key: a system function (see below) |
+| Abort | F6 | Throws away what you are typing, or stops a command that waits for input |
+| c-Abort | Control-F6 | Stops a running computation, e.g. a long Tangram search |
+| m-Abort | Left Alt-F6 | Aborts all the way, out of nested debuggers too |
+| Help | F9 | What you can type now |
+| Complete | F8 | Completes commands and file names |
+| End | End | Ends input, e.g. confirms a dialog |
+| Rubout | Backspace | Deletes the character before the cursor |
+| Meta, Super, Hyper | Left Alt, Windows key, Menu key | Modifiers, like Control |
+
+Select keys (F1, then the letter):
+
+- L: Lisp Listener. E: Zmacs, the editor. D: Document Examiner, Genera's
+  manuals. P: Peek (processes, memory, network). I: Inspector. X: Flavor
+  Examiner. F: File System Operations. T: Terminal (telnet). M: Zmail. C:
+  Converse (messages). N: Notifications. Q: Frame-Up.
+- This repository's programs, once loaded: V: GenEd. Y: the Petri net editor.
+  R: VISCO. 7: the Tangram solver.
+- Select Help (F1 F9) lists them all. With Control on the letter (F1,
+  Control-L), Select starts a new copy of the program instead of going back to
+  the one you had.
+
+Function keys (F3, then the key):
+
+- Function Help (F3 F9) lists them all.
+- Function Refresh (F3 Home) redraws the screen.
+- Function S (F3 S) goes back to the window you used before. Function 0 S (F3
+  0 S) goes to a window that wants attention, e.g. a background program that
+  had an error or prints something.
+- Function C (F3 C) switches between black on white and white on black.
+
+### Looking things up: the Document Examiner
+
+Genera's manuals, the whole Symbolics documentation set, are on the machine as
+hypertext. Concordia is the system they were written with; the Document
+Examiner is the reader.
+
+- Select D opens it. The big pane on the left shows a topic; on the right are
+  the Current Candidates (topics found) and your Bookmarks; at the bottom are
+  its commands, as a menu and a command line.
+- `Show Candidates` with a word lists the topics that mention it, e.g.
+  `Show Candidates select key`; click one to read it. `Show Documentation`
+  with a topic name shows that topic (Complete, F8, completes topic names).
+- In the text, topic names are links: click them. The topics you read are
+  listed under Bookmarks, so you can go back to them.
+- Help (F9) lists the Document Examiner's commands; `Document Examiner
+  Documentation` explains it.
+- In a Lisp Listener, `Show Documentation` with a topic shows it right there.
+
+### The editor: Zmacs
+
+Zmacs is the Lisp machine's Emacs. Select E or `Edit File
+XL1200:>lispm>foo.lisp` opens it. Control is the PC's Control, Meta is the
+left Alt.
+
+- Control-X Control-F opens a file, Control-X Control-S saves, Meta-X runs a
+  command by name.
+- Rubout (Backspace) deletes the character before the cursor.
+- Abort (F6) cancels what Zmacs is asking for at the bottom of the screen, e.g.
+  a file name. Control-G beeps and cancels a half-typed key sequence, like a
+  Control-X with nothing after it yet. End finishes an answer at the bottom.
+- In a Lisp buffer, Control-Shift-A shows the argument list of the function at
+  the cursor, and Control-Shift-D its documentation.
+- Help (F9) explains Zmacs's commands and keys.
+- To leave, press Select L (or another Select key): Zmacs keeps its buffers,
+  and Select E brings them back. Control-Z is Zmacs's Quit ("Return from the
+  top-level edit").
+
+### Files
+
+- `XL1200:>lispm>mike.tan` is the file `mike.tan` in the directory `>lispm>`
+  on the host `XL1200`; `>` separates directories, and `>lispm>` is the home
+  directory of `Lisp-Machine`. Each save makes a new version (`mike.tan.1`,
+  `mike.tan.2`, ...); without a version, a pathname means the newest.
+- `SYS:CONTRIBUTED;TANGRAM;` is a logical pathname: it stands for
+  `>sys>contributed>tangram>`, where the programs of this repository go.
+- Files from a PC go over FTP, in active mode (`curl -P -`), as `lisp-machine`,
+  with password `x`. Log in at the console first: an FTP connection made
+  earlier hangs until you press Function 0 S at the console.
+  - A text file: `curl -P - -B --crlf --limit-rate 64k -u lisp-machine:x -T
+    foo.lisp "ftp://<address>/%3Elispm%3Efoo.lisp"`. Send text in ASCII mode
+    (`-B`): Genera decides between text and binary by how a file was written,
+    and Load and the editor don't take a text file written as binary.
+  - A binary file, e.g. a distribution: the same without `-B --crlf`.
+  - Back to the PC: `curl -P - -B -u lisp-machine:x
+    "ftp://<address>/%3Elispm%3Efoo.lisp" | tr -d '\r'`. Genera's compiled
+    files (`.ibin`) have 16-bit bytes, which its FTP server doesn't send.
+  - Go easy on FTP: during the ports, with the core of December 2026, Genera
+    stopped at about the 92nd FTP connection since boot, and fast uploads made
+    it stop sooner. Keep the rate down, as above, and boot again after about
+    70 connections.
+
+### Stopping
+
+- In a Lisp Listener, type `Halt Machine`, then `Yes`. Genera stops, the
+  screen shows "Lisp stopped itself" and `FEP Command:`, and the status line
+  says `Machine Halt`. Now you can switch the MiSTer off or change cores; the
+  core writes to the disk image, so do this first. At the FEP prompt,
+  `Continue` goes back to Genera where you were.
+- Menu, Control and F3 together, the Symbolics h-c-Function, stop Genera from
+  anywhere, in the same way.
+- If Genera stops by itself (`Lisp stopped itself` and `FEP Command:` at the
+  top of the screen), type `Hello` and `Boot` to start it again. If the FEP
+  doesn't understand them, first clear its input line with Backspace.
 
 ## Installing a program
 
