@@ -68,7 +68,7 @@ own repository.
    | VISCO | `Load File SYS:CONTRIBUTED;VISCO;VISCO-GENERA-SYSDCL.LISP`, then `(fcl-user::load-visco)`. Select R starts VISCO and its map viewer. |
    | MiDeLoRa | `Start GC :Ephemeral Yes :Dynamic No`, `Load File SYS:CONTRIBUTED;MIDELORA;MIDELORA-GENERA-SYSDCL.LISP`, then `(fcl-user::load-midelora :to "prover;abox-queries3")`. |
    | DLMAPS | `Start GC :Ephemeral Yes :Dynamic No`, `Load File SYS:CONTRIBUTED;DLMAPS;DLMAPS-GENERA-SYSDCL.LISP`, then `(fcl-user::load-dlmaps)` (about ten minutes), then `(fcl-user::dlmaps-demo)`. |
-   | Tangram solver | `Load File SYS:CONTRIBUTED;TANGRAM;TANGRAM-GENERA-SYSDCL.LISP`, then `(fcl-user::load-tangram)`. Select 7 starts Tangram (making its tile set takes about four minutes). Set Show Thinking and All Solutions to No before Solve!. |
+   | Tangram solver | `Load File SYS:CONTRIBUTED;TANGRAM;TANGRAM-GENERA-SYSDCL.LISP`, then `(fcl-user::load-tangram)`. Select 7 starts Tangram (making its tile set takes about four minutes). Set Show Thinking and All Solutions to No before Solve!. Making a problem from an arrangement of tiles (Problem) takes about a minute, without a sign of progress. |
 
    Each program's repository says what to do then: GenEd's scenes, VISCO's
    queries, MiDeLoRa's examples, DLMAPS's map and queries, Tangram's problems.
